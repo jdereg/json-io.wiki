@@ -21,9 +21,9 @@ Usage
 **json-io** can be used directly on JSON Strings or with Java's Streams.  
 
 _Example 1: String to Java object_
-{{{
+<
     Object obj = JsonReader.jsonToJava("[\"Hello, World\"]");
-}}}
+>
 This will convert the JSON String to a Java Object graph.  In this case, it would consist of an `Object[]` of one `String` element.
 
 _Example 2: Java object to JSON String_
