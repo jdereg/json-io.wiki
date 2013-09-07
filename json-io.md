@@ -1,10 +1,10 @@
 **json-io** consists of two main classes, a reader (JsonReader) and a writer (JsonWriter).  There is a 3rd rigorous test class (TestJsonReaderWriter).  **json-io** eliminates the need for using ObjectInputStream / ObjectOutputStream to serialize Java and instead uses the JSON format.  
 
-*json-io* does not require that Java classes implement Serializable or Externalizable to be serialized, unlike ObjectInputStream / ObjectOutputStream.  It will serialize any Java object graph into JSON and retain complete graph semantics / shape and object types.  This includes supporting private fields, private inner classes (static or non-static), of any depth.  It also includes handling cyclic references.  Objects do not need to have public constructors to be serialized.
+**json-io** does not require that Java classes implement Serializable or Externalizable to be serialized, unlike ObjectInputStream / ObjectOutputStream.  It will serialize any Java object graph into JSON and retain complete graph semantics / shape and object types.  This includes supporting private fields, private inner classes (static or non-static), of any depth.  It also includes handling cyclic references.  Objects do not need to have public constructors to be serialized.
 
 The JsonReader / JsonWriter code does not depend on any native or 3rd party libraries.
 
-Please donate some Bitcoins (or fractional bitcoins) to: 1FBca31Ta3uDvgxcvJEo6QzQQjsDVFeA4W if you find json-io useful and use it your software.
+_Please donate some Bitcoins (or fractional bitcoins) to: 1FBca31Ta3uDvgxcvJEo6QzQQjsDVFeA4W if you find json-io useful and use it your software._
 
 
 = Format =
@@ -13,10 +13,10 @@ Please donate some Bitcoins (or fractional bitcoins) to: 1FBca31Ta3uDvgxcvJEo6Qz
 When an object's type must be emitted, it is emitted as a meta-object field `"@type":"package.class"` in the object.  When read, this tells the JsonReader what class to instantiate.
 
 If an object is referenced more than once, or references an object that has not yet been defined, (say A points to B, and B points to C, and C points to A), it emits a `"@ref":n` where 'n' is the object's integer identity (with a corresponding meta entry `"@id":n` defined on the referenced object).  Only referenced objects have IDs in the JSON output, reducing the JSON String length.
------
+
 = Performance =
 *json-io* was written with performance in mind.  In most cases *json-io* is faster than the JDK's `ObjectInputStream` / `ObjectOutputStream`.  As the tests run, a log is written of the time it takes to serialize / deserialize and compares it to `ObjectInputStream` / `ObjectOutputStream` (if the static variable `_debug` is true in `TestJsonReaderWriter`).
------
+
 = Usage =
 *json-io* can be used directly on JSON Strings or with Java's Streams.  
 
