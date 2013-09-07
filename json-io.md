@@ -15,7 +15,7 @@ When an object's type must be emitted, it is emitted as a meta-object field `"@t
 If an object is referenced more than once, or references an object that has not yet been defined, (say A points to B, and B points to C, and C points to A), it emits a `"@ref":n` where 'n' is the object's integer identity (with a corresponding meta entry `"@id":n` defined on the referenced object).  Only referenced objects have IDs in the JSON output, reducing the JSON String length.
 
 ### Performance
-**json-io** was written with performance in mind.  In most cases **json-io** is faster than the JDK's ObjectInputStream / ObjectOutputStream.  As the tests run, a log is written of the time it takes to serialize / deserialize and compares it to ObjectInputStream / ObjectOutputStream (if the static variable _debug is true in TestJsonReaderWriter).
+**json-io** was written with performance in mind.  In most cases **json-io** is faster than the JDK's `ObjectInputStream / ObjectOutputStream`.  As the tests run, a log is written of the time it takes to serialize / deserialize and compares it to ObjectInputStream / ObjectOutputStream (if the static variable _debug is true in TestJsonReaderWriter).
 
 Usage
 **json-io** can be used directly on JSON Strings or with Java's Streams.  
