@@ -27,41 +27,41 @@ _Example 1: String to Java object_
 This will convert the JSON String to a Java Object graph.  In this case, it would consist of an `Object[]` of one `String` element.
 
 _Example 2: Java object to JSON String_
-{{{
+
     Employee emp;
     // Emp fetched from database
     String json = JsonWriter.objectToJson(emp);
-}}}
+
 This example will convert the `Employee` instance to a JSON String.  If the `JsonReader` were used on this `String`, it would reconstitute a Java `Employee` instance.
 
 _Example 3: `InputStream` to Java object_
-{{{
+
     JsonReader jr = new JsonReader(inputStream);
     Employee emp = (Employee) jr.readObject();
-}}}
+
 In this example, an `InputStream` (could be from a File, the Network, etc.) is supplying an unknown amount of JSON.  The `JsonReader` is used to wrap the stream to parse it, and return the Java object graph it represents.
 
 _Example 4: Java Object to `OutputStream`_
-{{{
+
     Employee emp;
     // emp obtained from database
     JsonWriter jw = new JsonWriter(outputStream);
     jw.write(emp);
     jw.close();
-}}}
+
 In this example, a Java object is written to an output stream in JSON format.
 
 ### Non-typed Usage
-**json-io** provides the choice to use the generic "Map of Maps" representation of an object, akin to a Javascript associative array.  When reading from a JSON String or InputStream of JSON, the JsonReader can be constructed like this:
-{{{
+**json-io** provides the choice to use the generic "Map of Maps" representation of an object, akin to a Javascript associative array.  When reading from a JSON String or `InputStream` of JSON, the `JsonReader` can be constructed like this:
+
     Map graph = JsonReader.jsonToMaps(String json);
 
 -- or --
 
     JsonReader jr = new JsonReader(InputStream, true);
     Map map = (Map) jr.readObject();
-}}}
-This will return an untyped object representation of the JSON String as a Map of Maps, where the fields are the `Map` keys (Strings), and the field values are the associated Map's values. In this representation the Map instance returned is actually a JsonObject instance (from **json-io**).  This JsonObject implements the Map interface permitting access to the entire object.  Cast to a JsonObject, you can see the type information, position within the JSON stream, and other information.  
+
+This will return an untyped object representation of the JSON String as a Map of Maps, where the fields are the `Map` keys (Strings), and the field values are the associated Map's values. In this representation the Map instance returned is actually a `JsonObject` instance (from **json-io**).  This `JsonObject` implements the `Map` interface permitting access to the entire object.  Cast to a `JsonObject`, you can see the type information, position within the JSON stream, and other information.  
 
 This 'Maps' representation can be re-written to a JSON String or Stream and _the output JSON will exactly match the original input JSON stream_.  This permits a JVM receiving JSON strings / streams that contain class references which do not exist in the JVM that is parsing the JSON, to completely read / write the stream.  Additionally, the Maps can be modified before being written, and the entire graph can be re-written in one collective write.  _Any object model can be read, modified, and then re-written by a  JVM that does not contain any of the classes in the JSON data_.
 
@@ -69,15 +69,14 @@ This 'Maps' representation can be re-written to a JSON String or Stream and _the
 New APIs have been added to allow you to associate a custom reader / writer class to a particular class if you want it to be read / written specially in the JSON output.  **json-io** 1.x required a custom method be implemented on the object which was having its JSON format customized.  This support has been removed.  That approach required access to the source code for the class being customized.  The new **json-io** 2.0 approach allows you to customize the JSON format for classes for which you do not have the source code.
 
 ### Javascript
-Included is a small Javascript utility that will take a JSON output stream created by the JSON writer and substitute all `@ref's` for the actual pointed to object.  It's a one-line call - resolveRefs(json).  This will completely fix up the `@ref's` to point to the appropriate objects.
+Included is a small Javascript utility that will take a JSON output stream created by the JSON writer and substitute all `@ref's` for the actual pointed to object.  It's a one-line call - `resolveRefs(json)`.  This will completely fix up the `@ref's` to point to the appropriate objects.
 
 ### What's next?
 Even though **json-io** is perfect for Java / Javascript serialization, there are other great uses for it: 
 
 ### Cloning
-Many projects use JsonWriter to write an object to JSON, then use the JsonReader to read it in, perfectly cloning the original object graph:
+Many projects use `JsonWriter` to write an object to JSON, then use the `JsonReader` to read it in, perfectly cloning the original object graph:
 
-{{{
     Employee emp;
     // emp obtained from database
     Employee deepCopy = (Employee) cloneObject(emp);
@@ -86,11 +85,9 @@ Many projects use JsonWriter to write an object to JSON, then use the JsonReader
     {
         return JsonReader.jsonToJava(JsonWriter.objectToJson(root));    
     }
-}}}
-
 
 ### Debugging
-Instead of doing System.out.println debugging, call JsonWriter.toJson(obj) and dump that String out.  It will reveal the object in all it's glory.  Take that output and paste it into a JSON lint / formatter so you can can easily read it: See http://jsonformatter.curiousconcept.com/ and http://www.jsonlint.com/
+Instead of doing System.out.println debugging, call `JsonWriter.toJson(obj)` and dump that String out.  It will reveal the object in all it's glory.  Take that output and paste it into a JSON lint / formatter so you can can easily read it: See http://jsonformatter.curiousconcept.com/ and http://www.jsonlint.com/
 
 
 ### RESTful support
