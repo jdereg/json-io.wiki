@@ -7,17 +7,17 @@ The JsonReader / JsonWriter code does not depend on any native or 3rd party libr
 _Please donate some Bitcoins (or fractional bitcoins) to: 1FBca31Ta3uDvgxcvJEo6QzQQjsDVFeA4W if you find json-io useful and use it your software._
 
 
-= Format =
+### Format
 *json-io* uses proper JSON format.  As little type information is included in the JSON format to keep it compact as possible.  When an object's class can be inferred from a field type or array type, the object's type information is left out of the stream.  For example, a `String[]` looks like `["abc", "xyz"]`. 
 
 When an object's type must be emitted, it is emitted as a meta-object field `"@type":"package.class"` in the object.  When read, this tells the JsonReader what class to instantiate.
 
 If an object is referenced more than once, or references an object that has not yet been defined, (say A points to B, and B points to C, and C points to A), it emits a `"@ref":n` where 'n' is the object's integer identity (with a corresponding meta entry `"@id":n` defined on the referenced object).  Only referenced objects have IDs in the JSON output, reducing the JSON String length.
 
-= Performance =
+### Performance
 *json-io* was written with performance in mind.  In most cases *json-io* is faster than the JDK's `ObjectInputStream` / `ObjectOutputStream`.  As the tests run, a log is written of the time it takes to serialize / deserialize and compares it to `ObjectInputStream` / `ObjectOutputStream` (if the static variable `_debug` is true in `TestJsonReaderWriter`).
 
-= Usage =
+Usage
 *json-io* can be used directly on JSON Strings or with Java's Streams.  
 
 _Example 1: String to Java object_
@@ -51,7 +51,7 @@ _Example 4: Java Object to `OutputStream`_
 }}}
 In this example, a Java object is written to an output stream in JSON format.
 
-=== Non-typed Usage ===
+### Non-typed Usage
 *json-io* provides the choice to use the generic "Map of Maps" representation of an object, akin to a Javascript associative array.  When reading from a JSON String or `InputStream` of JSON, the `JsonReader` can be constructed like this:
 {{{
     Map graph = JsonReader.jsonToMaps(String json);
@@ -64,18 +64,17 @@ In this example, a Java object is written to an output stream in JSON format.
 This will return an untyped object representation of the JSON String as a `Map` of Maps, where the fields are the `Map` keys (Strings), and the field values are the associated Map's values. In this representation the Map instance returned is actually a JsonObject instance (from *json-io*).  This JsonObject implements the Map interface permitting access to the entire object.  Cast to a JsonObject, you can see the type information, position within the JSON stream, and other information.  
 
 *New in version 2.0:* This 'Maps' representation can be re-written to a JSON String or Stream and _the output JSON will exactly match the original input JSON stream_.  This permits a JVM receiving JSON strings / streams that contain class references which do not exist in the JVM that is parsing the JSON, to completely read / write the stream.  Additionally, the Maps can be modified before being written, and the entire graph can be re-written in one collective write.  _Any object model can be read, modified, and then re-written by a  JVM that does not contain any of the classes in the JSON data_.
------
-= Customization =
+
+### Customization
 New APIs have been added to allow you to associate a custom reader / writer class to a particular class if you want it to be read / written specially in the JSON output.  *json-io* 1.x required a custom method be implemented on the object which was having its JSON format customized.  This support has been removed.  That approach required access to the source code for the class being customized.  The new *json-io* 2.0 approach allows you to customize the JSON format for classes for which you do not have the source code.
------
-= Javascript =
+
+### Javascript
 Included is a small Javascript utility that will take a JSON output stream created by the JSON writer and substitute all `@ref's` for the actual pointed to object.  It's a one-line call - `resolveRefs(json)`.  This will completely fix up the `@ref's` to point to the appropriate objects.
------
-= What's next? =
+
+### What's next?
 Even though *json-io* is perfect for Java / Javascript serialization, there are other great uses for it: 
 
-*Cloning*
-
+### Cloning
 Many projects use JsonWriter to write an object to JSON, then use the JsonReader to read it in, perfectly cloning the original object graph:
 
 {{{
@@ -90,16 +89,14 @@ Many projects use JsonWriter to write an object to JSON, then use the JsonReader
 }}}
 
 
-*Debugging*
-
+### Debugging
 Instead of doing `System.out.println` debugging, call `JsonWriter.toJson(obj)` and dump that String out.  It will reveal the object in all it's glory.  Take that output and paste it into a JSON lint / formatter so you can can easily read it: See http://jsonformatter.curiousconcept.com/ and http://www.jsonlint.com/
 
 
-* RESTful support *
+### RESTful support
+**json-io** can be used as the fundamental data transfer method between a Javascript / JQuery / Ajax client and a web server in a RESTful fashion. Used this way, you can create more active sites like Google's GMail, MyOtherDrive online backup, etc.  
 
-*json-io* can be used as the fundamental data transfer method between a Javascript / JQuery / Ajax client and a web server in a RESTful fashion. Used this way, you can create more active sites like Google's GMail, MyOtherDrive online backup, etc.  
-
-Featured on http://json.org.  <g:plusone size="medium" source="google:json-io"></g:plusone>
+Featured on http://json.org.
 
 
 by John DeRegnaucourt
