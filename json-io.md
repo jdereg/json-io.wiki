@@ -95,5 +95,8 @@ Instead of doing System.out.println debugging, call `JsonWriter.toJson(obj)` and
 
 Featured on http://json.org.
 
+2.2.29 - First official release through Maven Central
+2.2.30 - java.sql.Date was be written correctly but when read it, it was instantiated as a java.util.Date. This has been corrected
+2.2.31 - adds ability to instantiate a wider range of constructors. This was done by attempting construction with both null and non-null values for many common class types (Collections, String, Date, Timezone, etc.)
 
 by John DeRegnaucourt
