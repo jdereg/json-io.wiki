@@ -1,6 +1,3 @@
-json-io
-=======
-
 Perfect Java serialization to and from JSON format. To include in your project:
 ```
 <dependency>
