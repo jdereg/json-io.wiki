@@ -13,7 +13,7 @@ Perfect Java serialization to and from JSON format. To include in your project:
 
 The `JsonReader / JsonWriter` code does not depend on any native or 3rd party libraries.
 
-_Please donate some Bitcoins (or fractional bitcoins) to: 1FBca31Ta3uDvgxcvJEo6QzQQjsDVFeA4W if you find json-io useful and use it your software._
+_Please donate some **Bitcoins** (or fractional bitcoins) to: **1461PT1TYVng8uftp2gg5iG6q4xV7tR6h5** if you find json-io useful and use it your software._
 
 _For useful and powerful Java utilities, check out java-util at http://github.com/jdereg/java-util_
 
@@ -85,7 +85,7 @@ To specify an alternative date format for JsonWriter:
     args.put(JsonWriter.DATE_FORMAT, JsonWriter.ISO_DATE_TIME);
     String json = JsonWriter.objectToJson(root, args);
 
-In this example, the ISO yyyy/MM/ddThh:mm:ss format is used to format dates in the JSON output. The 'value' associated to the 'DATE_FORMAT' key can be JsonWriter.ISO_DATE_TIME, JsonWriter.ISO_DATE, a date format String pattern (eg. "yyyy/MM/dd HH:mm"), or a java.text.Format instance.
+In this example, the ISO yyyy/MM/ddTHH:mm:ss format is used to format dates in the JSON output. The 'value' associated to the 'DATE_FORMAT' key can be JsonWriter.ISO_DATE_TIME, JsonWriter.ISO_DATE, a date format String pattern (eg. "yyyy/MM/dd HH:mm"), or a java.text.Format instance.
 
 ### Javascript
 Included is a small Javascript utility that will take a JSON output stream created by the JSON writer and substitute all `@ref's` for the actual pointed to object.  It's a one-line call - `resolveRefs(json)`.  This will completely fix up the `@ref's` to point to the appropriate objects.
