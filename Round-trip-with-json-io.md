@@ -21,7 +21,7 @@ The method being called has access to the HttpServletRequest and HttpServletResp
 #### json-io.js
 This Javascript file includes a utility method 'call' that allows you to easily make an Ajax / XHR request to a JsonCommandServlet:
 
-    > call("controllerName.methodName", [arguments]);
+    call("controllerName.methodName", [arguments]);
 
 This will cause the browser to make an XHR (ajax) request to the server, invoking the controller's method with the appropriate arguments.  By default, it is a synchronous request.  There is an additional argument, which is a Javascript object, that allows you to indicate that the call should be made asynchronously, and it allows you to supply a call back method that will be called when the asynchronous method returns.
 
