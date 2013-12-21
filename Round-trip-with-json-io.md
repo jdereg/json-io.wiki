@@ -18,7 +18,7 @@ A method can be marked with an annotation to indicate that the method writes its
 
 The method being called has access to the HttpServletRequest and HttpServletResponse objects.  Effectively, any controller method can now be used as (and thought of) as a servlet.
 
-#### json-io.js
+#### jsonUtil.js
 This Javascript file includes a utility method 'call' that allows you to easily make an Ajax / XHR request to a JsonCommandServlet:
 
     call("controllerName.methodName", [arguments]);
