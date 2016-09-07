@@ -21,12 +21,12 @@ A method can be marked with an annotation to indicate that the method writes its
 
 The method being called has access to the HttpServletRequest and HttpServletResponse objects.  Effectively, any controller method can now be used as (and thought of) as a servlet.
 
-#### jsonUtil.js
+#### jsonUtil.js (packaged in resource folder with json-io)
 This Javascript file includes a utility method 'call' that allows you to easily make an Ajax / XHR request to a JsonCommandServlet:
 
     call("controllerName.methodName", [arguments]);
 
-This will cause the browser to make an XHR (ajax) request to the server, invoking the controller's method with the appropriate arguments.  By default, it is a synchronous request.  There is an additional argument, which is a Javascript object, that allows you to indicate that the call should be made asynchronously, and it allows you to supply a call back method that will be called when the asynchronous method returns.
+This will cause the browser to make a REST request to the server, invoking the controller's method with the appropriate arguments.  By default, it is a synchronous request.  There is an additional argument, which is a Javascript object, that allows you to indicate that the call should be made asynchronously, and it allows you to supply a call back method that will be called when the asynchronous method returns.
 
 When JSON data arrives from the server, there is the chance that the data structure sent from the server includes 'cycles' in it.  For example, an object A points to object B, which in turn points to object C, which points back to object A.  A->B->C->A.  The JsonWriter / JsonReader handle this perfectly fine, by marking referenced objects in the JSON output with an {"@id":234,...}, and then references to this object are marked with {"@ref":234}.  
 
