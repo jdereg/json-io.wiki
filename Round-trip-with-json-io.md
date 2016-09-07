@@ -3,16 +3,19 @@ json-io is commonly used to send Java Data Transfer Objects (DTO) to browser or 
 But, what else do you need to get the JSON to the browser, and how to handle the JSON that is sent from the browser (or mobile) client?
 
 #### JsonCommandServlet
-On the receiving end, that is JsonCommandServlet.  This project will be added to GitHub soon.  This servlet is similar to Springs MVC, however, it is much easier to use.  It supports a JSON return type as well as streaming for the response.
+On the receiving end, that is JsonCommandServlet.  This servlet is similar to Spring MVC, however, it is much easier to use.  It supports a JSON return type as well as streaming for the response.
 
-This servlet receives Ajax / XHR requests in the form of POST or GET like this:
+This servlet receives REST requests in the form of POST like this:
 
 http://mywebsite/context/controller/method
 < http headers >
 CR LF CR LF 
 [command arguments]
 
-The JsonCommandServlet fetches the Spring bean named 'contoller', reflectively finds 'method', converts the command arguments to Java from JSON, and then calls the method on the controller.  When the method returns, the servlet packages up the method's return value into JSON, along with a return message structure to put it in (includes status info), and writes the HTTP response.
+or a an HTTP GET with a URL like this:
+http://mywebsite/context/controller/method?json=["hello, world"]
+
+The JsonCommandServlet fetches the Spring bean named 'controller', reflectively finds 'method', converts the command arguments to Java from JSON, and then calls the method on the controller.  When the method returns, the servlet packages up the method's return value into JSON, along with a return message structure to put it in (includes status info), and writes the HTTP response.
 
 A method can be marked with an annotation to indicate that the method writes its own response, in which case the JsonCommandServlet will not write the HTTP response.  In this case, the method could, for example, stream back a video, graph, or PDF file.
 
